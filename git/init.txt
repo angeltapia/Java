@@ -1,0 +1,6 @@
+cd folder> git init
+clonar: git remote add "nombre" LINK_REPO
+check: git remote -v
+git status
+git fetch "nombre" master
+git merge "nombre"/master --allow-unrelated-histories // o git pull "nombre" master
