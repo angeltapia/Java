@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package pe.edu.cibertec.carleasing.model.repository.impl;
+package pe.edu.carleasing.model.repository.impl;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -12,8 +12,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
-import pe.edu.cibertec.carleasing.model.entity.Vehiculo;
-import pe.edu.cibertec.carleasing.model.repository.VehiculoRepository;
+import pe.edu.carleasing.model.entity.Vehiculo;
+import pe.edu.carleasing.model.repository.VehiculoRepository;
 
 /**
  *
