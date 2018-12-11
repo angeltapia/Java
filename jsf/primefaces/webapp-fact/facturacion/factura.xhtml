@@ -1,0 +1,232 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui" template="/WEB-INF/template.xhtml">
+
+
+	<ui:define name="contenido">
+		<p:growl id="menGen"></p:growl>
+		<p:toolbar>
+					<f:facet name="right">
+						<p:commandButton value="Nuevo" icon="ui-icon-document"
+							process="@this" actionListener="#{facturaBean.resetForm}"
+							update="@form" />
+						<p:commandButton value="Guardar" icon="ui-icon-disk"
+							process="@this :frmGen:tabVieGen:panGriCabFac"
+							actionListener="#{facturaBean.guardar}"
+							update=":frmGen:menGen :frmGen:tabVieGen:panGriCabFac :frmGen:tabVieGen:datTabFac :frmGen:tabVieGen:datTabDetFac" />
+						<p:commandButton value="Anular" icon="ui-icon-cancel"
+							process="@this" onclick="PF('dialogAnular').show();"
+							update=":frmGen:menGen :frmGen:tabVieGen:panGriCabFac" />
+						<p:commandButton value="Eliminar" icon="ui-icon-trash"
+							onclick="PF('diaConFac').show();" />
+					</f:facet>
+					<f:facet name="left">
+						<p:outputLabel value="Administración de Factura" />
+					</f:facet>
+				</p:toolbar>
+				<br />
+				<br />
+				
+		<p:tabView id="tabVieGen">
+			<p:tab title="Generar Factura">
+
+				
+				<p:panelGrid columns="4" id="panGriCabFac" style="width:100%">
+
+					<p:outputLabel value="Numero:" for="txtNumFac" />
+					<p:inputText id="txtNumFac" maxlength="16"
+						value="#{facturaBean.factura.facNumero}" />
+					<p:outputLabel value="Fecha:" for="calFecFac" />
+					<p:calendar id="calFecFac" value="#{facturaBean.factura.facFecha}" />
+					<p:outputLabel for="txtId" value="ID Cliente:" />
+					<h:panelGroup>
+						<p:inputText maxlength="13" id="txtId" required="true"
+							value="#{facturaBean.cliente.cliIdentificacion}" />
+						<p:commandButton icon="ui-icon-search"
+							process="@this :frmGen:tabVieGen:txtId"
+							actionListener="#{facturaBean.buscarCliente}"
+							update=":frmGen:tabVieGen:txtNombres 
+						:frmGen:tabVieGen:txtDir :frmGen:menGen" />
+					</h:panelGroup>
+					<p:outputLabel value="Nombres:" />
+					<p:inputText readonly="true" id="txtNombres"
+						value="#{facturaBean.cliente.cliNombres} #{facturaBean.cliente.cliApellidos}" />
+					<p:outputLabel value="Dirección:" />
+					<p:inputText readonly="true" id="txtDir"
+						value="#{facturaBean.cliente.cliDireccion}" />
+					<p:outputLabel value="Subtotal:" for="spiSubFac" />
+					<p:spinner id="spiSubFac"
+						value="#{facturaBean.factura.facSubtotal}" readonly="true" />
+					<p:outputLabel value="Impuesto:" for="spiImpFac"/>
+					<p:spinner id="spiImpFac"
+						value="#{facturaBean.factura.facImpuesto}"  readonly="true"/>
+					<p:outputLabel value="Total:" for="spiTotFac" />
+					<p:spinner id="spiTotFac" value="#{facturaBean.factura.facTotal}" readonly="true"/>
+
+				</p:panelGrid>
+				<br />
+				<br />
+
+				<p:toolbar>
+					<f:facet name="right">
+						<p:commandButton value="Añadir" icon="ui-icon-plus"
+							onclick="PF('dialogAdd').show();" />
+						<p:commandButton value="Eliminar" icon="ui-icon-trash" onclick="PF('dialogConf').show();" />
+					</f:facet>
+				</p:toolbar>
+				<p:dataTable id="datTabDetFac" value="#{facturaBean.listaDetalles}"
+					var="detFac" selectionMode="single" rowKey="#{detFac.detfacCodigoTmp}">
+					<p:ajax event="rowSelect" listener="#{facturaBean.seleccionarDetalleFactura}" />
+					<p:column headerText="Producto">
+						<p:outputLabel value="#{detFac.producto.proNombre}" />
+					</p:column>
+					<p:column headerText="Observación">
+						<p:outputLabel value="#{detFac.detfacObservacion}" />
+					</p:column>
+					<p:column headerText="Cantidad">
+						<p:outputLabel value="#{detFac.detfacCantidad}" />
+					</p:column>
+					<p:column headerText="Precio">
+						<p:outputLabel value="#{detFac.detfacPrecio}" />
+					</p:column>
+					<p:column headerText="Total">
+						<p:outputLabel value="#{detFac.detfacTotal}" />
+					</p:column>
+				</p:dataTable>
+				<p:dialog widgetVar="dialogConf" header="Confirmar eliminar producto del detalle?"
+					width="400" height="100">
+					<p:panelGrid columns="3">
+						<p:outputLabel value="Desea eliminar este registro?" />
+						<p:commandButton value="Si" process="@this" actionListener="#{facturaBean.eliminarDetalle}"
+						update=":frmGen:tabVieGen:datTabDetFac :frmGen:menGen" oncomplete="PF('dialogConf').hide();" />
+						<p:commandButton value="No" onclick="PF('dialogConf').hide();" />
+					</p:panelGrid>
+				</p:dialog>
+				<p:dialog widgetVar="diaConFac" header="Confirmar eliminar"
+					width="400" height="100">
+					<p:panelGrid columns="3">
+						<p:outputLabel value="Desea eliminar este registro?" />
+						<p:commandButton value="Si" oncomplete="PF('diaConFac').hide();" />
+						<p:commandButton value="No" onclick="PF('diaConFac').hide();" />
+					</p:panelGrid>
+				</p:dialog>
+				<p:dialog widgetVar="dialogAdd" header="Añadir Detalle" width="600" height="400" >
+			<p:toolbar>
+				<f:facet name="right">
+					<p:commandButton value="Guardar" process="@this :frmGen:tabVieGen:panAddProd" actionListener="#{facturaBean.anadirDetalle}"
+					update=":frmGen:tabVieGen:panAddProd :frmGen:tabVieGen:datTabDetFac :frmGen:menGen" 
+					oncomplete="PF('dialogAdd').hide();"/>
+					<p:commandButton value="Cancelar" process="@this" actionListener="#{facturaBean.cancelarDetalle}" 
+					update=":frmGen:tabVieGen:panAddProd" oncomplete="PF('dialogAdd').hide();"/>
+				</f:facet>
+			</p:toolbar> 
+			<br/>
+			<p:panelGrid id="panAddProd" columns="2" style="width:100%">
+				<p:outputLabel value="Producto:" for="atxtProd" />
+				<p:autoComplete id="atxtProd" required="true" value="#{facturaBean.producto}" converter="#{convProd}"
+				completeMethod="#{facturaBean.completarProductos}" var="pro" itemLabel="#{pro.proNombre}" itemValue="#{pro}">
+				<p:ajax event="itemSelect" listener="#{facturaBean.actualizarPrecio}" update=":frmGen:tabVieGen:spiPrecio" />
+				</p:autoComplete>
+				<p:outputLabel value="Obervaciones:" for="atxtObs" />
+				<p:inputTextarea  id="atxtObs" rows="5" cols="50" maxlength="200" value="#{facturaBean.detalle.detfacObservacion}" />
+				<p:outputLabel value="Precio" for="spiPrecio" />
+				<p:spinner id="spiPrecio" readonly="true" value="#{facturaBean.detalle.detfacPrecio}" />
+				<p:outputLabel value="Cantidad" for="spiQty" />
+				<p:spinner id="spiQty" required="true" value="#{facturaBean.detalle.detfacCantidad}" >
+					<p:ajax event="blur" process="@this :frmGen:tabVieGen:spiPrecio" 
+					listener="#{facturaBean.calcularTotalDetalle}" update=":frmGen:tabVieGen:spiTotal" />
+				</p:spinner>
+				<p:outputLabel value="Total" for="spiTotal" />
+				<p:spinner id="spiTotal" readonly="true" value="#{facturaBean.detalle.detfacTotal}" />
+			</p:panelGrid>
+		</p:dialog>	
+			</p:tab>
+			<p:tab title="Listar Facturas">
+
+				<p:panelGrid id="panGriBusFac" columns="5" style="width:100%">
+					<p:outputLabel value="Buscar por:" for="txtBusPor" />
+					<p:selectOneMenu id="cmbBusPor" value="#{facturaBean.busquedaPor}" >
+						<f:selectItem itemLabel="Seleccione..." itemValue=""/>
+						<f:selectItem itemLabel="Número" itemValue="Numero"/>
+						<f:selectItem itemLabel="Cliente" itemValue="Cliente"/>
+						<f:selectItem itemLabel="Estado" itemValue="Estado"/>
+						<f:selectItem itemLabel="Fecha" itemValue="Fecha"/>
+					</p:selectOneMenu>
+					<p:inputText id="txtBusPor" value="#{facturaBean.valorBuscar}" />
+					<p:commandButton value="Buscar" icon="ui-icon-search" process="@this :frmGen:tabVieGen:panGriBusFac"
+					actionListener="#{facturaBean.buscarFacturas}" update=":frmGen:tabVieGen:datTabFac :frmGen:menGen" />
+					
+					<p:commandButton value="Ver todo" icon="ui-icon-arrowrefresh-1-s" process="@this"
+					actionListener="#{facturaBean.refresh}" update=":frmGen:tabVieGen:datTabFac :frmGen:tabVieGen:panGriBusFac" />
+					
+				</p:panelGrid>
+				<br />
+				<br />
+				<p:dataTable id="datTabFac" value="#{facturaBean.listaFacturas}"
+					var="fac" selectionMode="single" rowKey="#{fac.facCodigo}">
+					<p:ajax event="rowSelect" listener="#{facturaBean.seleccionarFactura}" />
+					<p:column headerText="Número">
+						<p:outputLabel value="#{fac.facNumero}" />
+					</p:column>
+					<p:column headerText="Fecha">
+						<p:outputLabel value="#{fac.facFecha}">
+							<f:convertDateTime pattern="dd-MM-yyyy" />
+						</p:outputLabel>
+					</p:column>
+					<p:column headerText="Cliente">
+						<p:outputLabel
+							value="#{fac.cliente.cliNombres} #{fac.cliente.cliApellidos}" />
+					</p:column>
+					<p:column headerText="Subtotal">
+						<p:outputLabel value="#{fac.facSubtotal}" />
+					</p:column>
+					<p:column headerText="Impuesto">
+						<p:outputLabel value="#{fac.facImpuesto}" />
+					</p:column>
+					<p:column headerText="Total">
+						<p:outputLabel value="#{fac.facTotal}" />
+					</p:column>
+					<p:column headerText="Estado">
+						<p:outputLabel value="#{fac.facEstado eq '1' ? 'EMITIDO' : 'ANULADO'}" />
+					</p:column>
+					<p:column headerText="Detalles">
+						<p:dataList value="#{fac.detalleFacturas}" var="detFacLis">
+							<p:outputLabel value="#{detFacLis}" />
+						</p:dataList>
+					</p:column>
+				</p:dataTable>
+			</p:tab>
+		</p:tabView>
+
+		<p:dialog widgetVar="diaConFac" header="Confirmar eliminar"
+			width="400" height="100">
+			<p:panelGrid columns="3">
+				<p:outputLabel value="Desea eliminar este registro?" />
+				<p:commandButton value="Si" process="@this"
+					actionListener="#{facturaBean.eliminar}"
+					update=":frmGen:menGen :frmGen:tabVieGen:datTabFac"
+					oncomplete="PF('diaConFac').hide();" />
+				<p:commandButton value="No" onclick="PF('diaConFac').hide();" />
+			</p:panelGrid>
+		</p:dialog>
+		<p:dialog widgetVar="dialogAnular" header="Confirmar eliminar"
+			width="400" height="100">
+			<p:panelGrid columns="3">
+				<p:outputLabel value="Desea anular este registro?" />
+				<p:commandButton value="Si" process="@this"
+					actionListener="#{facturaBean.anular}"
+					update=":frmGen:menGen :frmGen:tabVieGen:datTabFac"
+					oncomplete="PF('dialogAnular').hide();" />
+				<p:commandButton value="No" onclick="PF('dialogAnular').hide();" />
+			</p:panelGrid>
+		</p:dialog>
+
+
+	</ui:define>
+
+
+</ui:composition>
+
