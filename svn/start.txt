@@ -1,0 +1,18 @@
+1.- svnadmin create <name>
+1.1- svn list file:///curso_svn/repositorio (verifica url repo)
+2.- crear proy local (tmp)
+3.- svn import <path><url>
+C:\curso_svn\tmp>svn import recetario file:///curso_svn/repositorio -m "creando
+nuevo proyecto"
+4.- delete temp
+5.- svn co <url> <nombre_repo_copy>
+
+===
+svn commit -m "desc" file.java
+svn status
+svn diff file.java
+svn revert file.css
+
+
+
+
