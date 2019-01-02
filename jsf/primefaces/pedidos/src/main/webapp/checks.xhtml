@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<h:outputStylesheet library="css" name="style.css" />
+
+</h:head>
+<h:form id="frmLog">
+	<div align="center">
+		
+		<p:messages autoUpdate="true" />
+		
+		<p:panelGrid columns="2" id="pnGriUsu">
+		
+			<f:facet name="header">
+				<p:outputLabel value="Campos checks" />
+			</f:facet>
+			
+			<p:outputLabel value="Nombre" for="nombre" />
+			<p:inputText id="nombre" required="true" value="#{usuarioBean.nombre}" />
+			
+			<p:outputLabel value="Sexo" for="sexo" />
+			<p:selectOneRadio id="sexo" value="#{usuarioBean.sexo}" required="true" layout="pageDirection">
+				<f:selectItem itemLabel="Masculino" itemValue="M"/>
+				<f:selectItem itemLabel="Femenino" itemValue="F"/>
+			</p:selectOneRadio>
+			
+			<p:outputLabel value="Estado civil" for="estadoCivil" />
+			<h:panelGroup>
+				<p:selectOneRadio id="estadoCivil" value="#{usuarioBean.estadoCivil}" required="true" layout="custom">
+					<f:selectItem itemValue="soltero" itemLabel="Soltero"/>
+					<f:selectItem itemValue="casado" itemLabel="Casado"/>
+					<f:selectItem itemValue="divorciado" itemLabel="Divorciado"/>
+				</p:selectOneRadio>
+				<h:panelGrid columns="3" rowClasses="cel-radio">
+				<p:radioButton id="opt1" for="estadoCivil" itemIndex="0" />
+				<p:radioButton id="opt2" for="estadoCivil" itemIndex="1" />
+				<p:radioButton id="opt3" for="estadoCivil" itemIndex="2" />
+				<p:outputLabel value="Soltero" for="opt1" />
+				<p:outputLabel value="Casado" for="opt2" />
+				<p:outputLabel value="Divorciado" for="opt3" />
+			</h:panelGrid>
+			</h:panelGroup>
+			
+			
+			<p:outputLabel value="" />
+			<p:commandButton value="Actualizar"
+				action="#{perfilUsuarioBean.actualizar}" update="@form" />
+		</p:panelGrid>
+	</div>
+
+</h:form>
+
+
+</html>

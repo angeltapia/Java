@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+	<h:head>
+		<h:outputStylesheet library="css/bootstrap/css" name="bootstrap.min.css" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css"></script>
+		<h:outputStylesheet library="js/datatables" name="dataTables.bootstrap.css" />
+		<h:outputStylesheet library="css" name="AdminLTE.min.css" />
+		<h:outputStylesheet library="css/skins" name="_all-skins.min.css" />
+		
+		<h:outputScript library="js/jQuery" name="jquery-2.2.3.min.js" />
+		<h:outputScript library="css/bootstrap/js" name="bootstrap.min.js" />
+		<h:outputScript library="js/datatables" name="jquery.dataTables.min.js" />
+		<h:outputScript library="js/datatables" name="dataTables.bootstrap.min.js" />
+		
+		<script type="text/javascript">
+ 
+ 
+$(document).ready(function() {
+ 
+ 
+    $('.display').dataTable();  
+} );
+ 
+</script>
+					
+	</h:head>
+	<h:form id="frmLog">
+	<div align="center">
+
+		<h:panelGrid columns="3">
+		
+			<h:outputLabel value="Buscar" />
+			<h:inputText value="#{alumnoBean.nombre}" id="txtNombre" />
+			<h:commandButton  value="Buscar" >
+				<f:ajax  execute="txtNombre" render=":frmLog:tabla" listener="#{alumnoBean.buscar}" />
+			</h:commandButton>
+		
+		</h:panelGrid>
+		
+		<h:dataTable  id="tabla" styleClass="display" value="#{alumnoBean.alumnos}" var="alumnox"  >
+		
+		<h:column>
+			<f:facet name="header">Id</f:facet>
+			#{alumnox.id}			
+		</h:column>
+		
+		<h:column>
+			<f:facet name="header">Nombres</f:facet>
+			#{alumnox.nombres}			
+		</h:column>
+		
+		<h:column>
+			<f:facet name="header">Apellidos</f:facet>
+			#{alumnox.apellidos}			
+		</h:column>
+		</h:dataTable>
+	
+	</div>
+			
+	</h:form>
+	
+	
+</html>

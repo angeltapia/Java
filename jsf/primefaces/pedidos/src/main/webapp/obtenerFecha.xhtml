@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<h:outputStylesheet library="css" name="style.css" />
+
+	<script>
+
+			PrimeFaces.locales['es'] = {
+
+						closeText: 'Fecha',
+						prevText : 'Anterior',
+						nextText : 'Siguiente',
+						currentText : 'Inicio',
+						monthNames : ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+						monthNamesShort : ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+						dayNames : ['Domingo','Lunes','Martes','Miercoles','Jueves','Viernes','Sabado'],
+						dayNamesShort : ['Dom','Lun','Mar','Mie','Jue','Vie','Sab'],
+						dayNamesMin : ['D','L','M','X','J','V','S'],
+						weekHeader : 'Semana',
+						firstDay : 0,
+						isRTL : false,
+						showMonthAfterYear : false,
+						yearSuffix : '',
+						timeOnlyTitle:'Sin Horas',
+						timeText:'Tiempo',
+						hourText:'Hora',
+						minuteText:'Minuto',
+						secondText:'Segundo',
+						ampm:false,
+						month:'Mes',
+						week:'Semana',
+						day:'Día',
+						allDayText:'Todo elia'
+
+					};
+		
+		</script>
+
+</h:head>
+<h:form id="frmLog">
+	<div align="center">
+		<p:growl id="menGen" />
+		<p:panelGrid columns="1" id="pnGriUsu">
+			<f:facet name="header">
+				<p:outputLabel value="Login BusReserva" />
+			</f:facet>
+			<p:outputLabel value="Usuario:" for="txtNomUsu" styleClass="etiqueta" />
+			<p:inputText id="txtNomUsu" required="true" maxlength="10" />
+
+			<p:outputLabel value="Fecha Nacimiento:" for="fechaNac"
+				styleClass="etiqueta" />
+			<p:calendar id="fechaNac" required="true"
+				value="#{perfilUsuarioBean.fechaNacimiento}" pattern="dd-MM-yyyy"
+				readonlyInput="true" navigator="false" pages="1" mode="popup" locale="es" />
+
+
+			<p:commandButton value="Actualizar"
+				action="#{perfilUsuarioBean.actualizar}" update="@form" />
+		</p:panelGrid>
+	</div>
+
+</h:form>
+
+
+</html>

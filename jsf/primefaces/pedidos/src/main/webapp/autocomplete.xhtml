@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<h:outputStylesheet library="css" name="style.css" />
+
+</h:head>
+<h:form id="frmLog">
+	<div align="center">
+		
+		<p:messages autoUpdate="true" />
+		
+		<p:panelGrid columns="2" id="pnGriUsu">
+		
+			<f:facet name="header">
+				<p:outputLabel value="Campos checks" />
+			</f:facet>
+			
+			<p:outputLabel value="Nombre" for="nombre" />
+			<p:inputText id="nombre" required="true" value="#{usuarioBean.nombre}" />
+			
+			<p:outputLabel value="Pais" for="pais" />
+			<p:autoComplete id="pais" value="#{usuarioBean.pais}" required="true" completeMethod="#{usuarioBean.sugerirPaises}" 
+			forceSelection="true" minQueryLength="1" dropdown="true" />
+			
+			
+			<p:outputLabel value="" />
+			<p:commandButton value="Actualizar"
+				action="#{usuarioBean.actualizarPaises}" update="@form" />
+		</p:panelGrid>
+	</div>
+
+</h:form>
+
+
+</html>

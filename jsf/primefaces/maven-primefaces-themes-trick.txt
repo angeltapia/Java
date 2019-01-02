@@ -1,0 +1,23 @@
+Si no carga el repository de temas ir al directorio del proyecto desde consola y ejecutar:
+
+mvn clean install -DskipTests -Dmaven.wagon.http.ssl.insecure=true -Dmaven.wagon.http.ssl.allowall=true -Dmaven.wagon.http.ssl.ignore.validity.dates=true -X
+
+el maven debe tener:
+      <repositories>
+  	<repository>
+  		<id>prime-repo</id>
+  		<name>Primefaces Maven Repository</name>
+  		<url>https://repository.primefaces.org</url>  
+  		<layout>default</layout>		
+  	</repository>
+  </repositories>
+
+
+luego configurar web.xml para aplicar el tema
+
+    <context-param>
+    <param-name>primefaces.THEME</param-name>
+    <param-value>cupertino</param-value>
+  </context-param>
+
+
