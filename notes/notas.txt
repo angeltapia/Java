@@ -1,0 +1,3 @@
+System.out.printf("%s%10s\n","Calificacion","Frecuencia");
+System.out.printf("%6d%10d\n", calificacion, frecuencia[ calificacion ] );
+
