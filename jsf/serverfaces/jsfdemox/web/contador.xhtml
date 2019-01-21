@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"
+    xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    
+    <h:head>
+        <title>Facelet Hello World - response</title>
+    </h:head>
+    <h:body>
+        
+        <h3>Counter app scope</h3>
+        
+        <hr/>
+        
+        counter value: #{counterTwo.value}
+        
+        <br/><br/>
+        
+        <h:form>
+            <h:commandButton value="Aumentar" action="#{counterTwo.incrementar()}"/>
+        </h:form>
+        
+        
+    </h:body>
+</html>
+
